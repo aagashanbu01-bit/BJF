@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Camera, ExternalLink, X, ChevronLeft, ChevronRight } from "lucide-react";
-import { GALLERY_SLOTS } from "@/data/gallery";
+import { ExternalLink, X, ChevronLeft, ChevronRight, Expand } from "lucide-react";
+import { GALLERY_ITEMS } from "@/data/gallery";
 import { BUSINESS } from "@/data/business";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { cn } from "@/lib/utils";
@@ -17,11 +17,11 @@ export function Slide06Atmosphere() {
       if (e.key === "Escape") setLightboxIdx(null);
       if (e.key === "ArrowRight")
         setLightboxIdx((i) =>
-          i === null ? null : (i + 1) % GALLERY_SLOTS.length
+          i === null ? null : (i + 1) % GALLERY_ITEMS.length
         );
       if (e.key === "ArrowLeft")
         setLightboxIdx((i) =>
-          i === null ? null : (i - 1 + GALLERY_SLOTS.length) % GALLERY_SLOTS.length
+          i === null ? null : (i - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
         );
     };
     window.addEventListener("keydown", onKey);
@@ -39,7 +39,7 @@ export function Slide06Atmosphere() {
             <div className="mb-4 flex items-center gap-3">
               <span className="h-px w-10 bg-[#A3E635]" />
               <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A3E635]">
-                06 / Restaurant Atmosphere
+                06 / Real Outlet Gallery
               </span>
             </div>
             <TextReveal
@@ -49,168 +49,185 @@ export function Slide06Atmosphere() {
               Inside BJF Salem.
             </TextReveal>
             <p className="mt-3 max-w-xl text-sm text-[#A7AEA5] sm:text-base">
-              Reserved exclusively for approved high-resolution photographs and
-              videos of the real Meyyanur Main Road outlet — zero stock cafe
-              interiors used.
+              Real photographs sourced from the verified Bangalore Juicy &amp;
+              Foods (BJF) Google Maps listing &amp; official partner profiles.
             </p>
           </div>
 
           <a
-            href={BUSINESS.googleMapsPlaceUrl}
+            href={BUSINESS.googleMapsShortUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F7F6F1] transition hover:border-[#A3E635] hover:text-[#A3E635]"
           >
-            View {BUSINESS.totalMapsMediaCount} Outlet Photos on Maps
+            All {BUSINESS.totalMapsMediaCount} Photos on Maps
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </div>
 
-        {/* Asymmetric Editorial Bento Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-12">
-          {GALLERY_SLOTS.map((slot, idx) => {
+        {/* Asymmetric Real Photo Bento Grid */}
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+          {GALLERY_ITEMS.map((item, idx) => {
             const spanClass =
               idx === 0
-                ? "md:col-span-7 md:aspect-[16/9]"
+                ? "lg:col-span-7 aspect-[16/10]"
                 : idx === 1
-                ? "md:col-span-5 md:aspect-[4/3]"
-                : idx === 2
-                ? "md:col-span-4 md:aspect-[4/5]"
-                : idx === 3
-                ? "md:col-span-4 md:aspect-[4/5]"
-                : "md:col-span-4 md:aspect-[4/5]";
+                ? "lg:col-span-5 aspect-[4/3] lg:aspect-auto lg:min-h-[340px]"
+                : idx < 5
+                ? "lg:col-span-4 aspect-[4/4.2]"
+                : "lg:col-span-3 aspect-[4/4.5]";
+
+            const badgeColor =
+              item.status === "owner"
+                ? "bg-[#A3E635] text-[#0B0D0B]"
+                : item.status === "partner"
+                ? "bg-[#F59E0B] text-[#0B0D0B]"
+                : "bg-black/65 text-[#F7F6F1] border border-white/20";
+
+            const badgeText =
+              item.status === "owner"
+                ? "Owner Official"
+                : item.status === "partner"
+                ? "Official Partner"
+                : "Maps Photo";
 
             return (
               <motion.button
-                key={slot.id}
+                key={item.id}
                 type="button"
                 onClick={() => setLightboxIdx(idx)}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.6, delay: idx * 0.06 }}
+                transition={{ duration: 0.55, delay: Math.min(idx * 0.04, 0.24) }}
                 className={cn(
-                  "group relative flex min-h-[240px] flex-col justify-between overflow-hidden rounded-3xl border border-white/12 bg-[linear-gradient(155deg,#17201A_0%,#0E120F_60%,#0A0C0A_100%)] p-6 text-left transition-all hover:border-[#A3E635]/45",
+                  "group relative overflow-hidden rounded-3xl border border-white/12 bg-[#121612] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A3E635]",
                   spanClass
                 )}
               >
-                {/* Decorative blueprint frame lines */}
-                <div className="pointer-events-none absolute inset-4 rounded-2xl border border-dashed border-white/[0.08]" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+
+                {/* Cinematic dark vignette */}
                 <div
-                  className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full opacity-25 blur-3xl transition-opacity group-hover:opacity-45"
+                  className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      idx % 2 === 0 ? "#A3E635" : idx === 2 ? "#DC2626" : "#F59E0B",
+                      "linear-gradient(to top, rgba(9,11,9,0.92) 0%, rgba(9,11,9,0.28) 45%, rgba(9,11,9,0.18) 100%)",
                   }}
                 />
 
-                <div className="relative z-10 flex items-center justify-between">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/40 text-[#A3E635]">
-                    <Camera className="h-4 w-4" />
+                <div className="absolute left-4 right-4 top-4 flex items-center justify-between">
+                  <span
+                    className={cn(
+                      "rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.16em] backdrop-blur-md",
+                      badgeColor
+                    )}
+                  >
+                    {badgeText}
                   </span>
-                  <span className="rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#F59E0B]">
-                    Slot 0{idx + 1}
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-[#F7F6F1] opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
+                    <Expand className="h-3.5 w-3.5" />
                   </span>
                 </div>
 
-                <div className="relative z-10 mt-8">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A3E635]">
-                    {slot.assetNote}
-                  </p>
-                  <h3 className="mt-2 font-display text-xl font-bold text-[#F7F6F1]">
-                    {slot.title}
+                <div className="absolute bottom-4 left-4 right-4">
+                  <h3 className="font-display text-base font-bold leading-snug text-[#F7F6F1] sm:text-lg">
+                    {item.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#A7AEA5]">
-                    {slot.subtitle}
+                  <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#F7F6F1]/75">
+                    {item.subtitle}
                   </p>
                 </div>
               </motion.button>
             );
           })}
         </div>
+
+        <p className="mt-6 text-[11px] text-[#A7AEA5]/80">
+          Images marked &ldquo;Maps Photo&rdquo; are publicly indexed customer
+          captures shown during development preview; confirm owner/author usage
+          permission before final commercial launch.
+        </p>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Real Image Fullscreen Lightbox */}
       <AnimatePresence>
         {lightboxIdx !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-xl"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-4 backdrop-blur-xl"
             onClick={() => setLightboxIdx(null)}
             role="dialog"
             aria-modal="true"
-            aria-label={GALLERY_SLOTS[lightboxIdx].title}
+            aria-label={GALLERY_ITEMS[lightboxIdx].title}
           >
             <div
-              className="relative w-full max-w-2xl rounded-3xl border border-white/15 bg-[#121612] p-8"
+              className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-[#111511] p-4 sm:p-6"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 onClick={() => setLightboxIdx(null)}
                 aria-label="Close gallery preview"
-                className="absolute right-5 top-5 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#F7F6F1] hover:border-[#A3E635]"
+                className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/65 text-[#F7F6F1] backdrop-blur-md hover:border-[#A3E635]"
               >
                 <X className="h-5 w-5" />
               </button>
 
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A3E635]">
-                {GALLERY_SLOTS[lightboxIdx].assetNote}
-              </p>
-              <h3 className="mt-2 font-display text-2xl font-bold text-[#F7F6F1]">
-                {GALLERY_SLOTS[lightboxIdx].title}
-              </h3>
-              <p className="mt-2 text-sm text-[#A7AEA5]">
-                {GALLERY_SLOTS[lightboxIdx].subtitle}
-              </p>
-
-              <div className="mt-6 flex aspect-[16/9] items-center justify-center rounded-2xl border border-dashed border-white/15 bg-[#0B0D0B] p-6 text-center">
-                <div className="max-w-sm space-y-3">
-                  <Camera className="mx-auto h-8 w-8 text-[#A3E635]" />
-                  <p className="text-xs leading-relaxed text-[#A7AEA5]">
-                    This frame is wired to render the verified client asset once
-                    high-res permissions are supplied. View existing customer
-                    photos directly on Google Maps.
-                  </p>
-                  <a
-                    href={BUSINESS.googleMapsPlaceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#A3E635] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0B0D0B]"
-                  >
-                    Open Google Maps Photos
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </div>
+              <div className="flex max-h-[68vh] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#080A08]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={GALLERY_ITEMS[lightboxIdx].image}
+                  alt={GALLERY_ITEMS[lightboxIdx].title}
+                  className="max-h-[68vh] w-auto object-contain"
+                />
               </div>
 
-              <div className="mt-5 flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightboxIdx(
-                      (lightboxIdx - 1 + GALLERY_SLOTS.length) %
-                        GALLERY_SLOTS.length
-                    )
-                  }
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-2 text-xs font-medium text-[#F7F6F1] hover:border-[#A3E635]"
-                >
-                  <ChevronLeft className="h-4 w-4" /> Prev
-                </button>
-                <span className="text-xs text-[#A7AEA5] tabular-nums">
-                  0{lightboxIdx + 1} / 0{GALLERY_SLOTS.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightboxIdx((lightboxIdx + 1) % GALLERY_SLOTS.length)
-                  }
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-2 text-xs font-medium text-[#F7F6F1] hover:border-[#A3E635]"
-                >
-                  Next <ChevronRight className="h-4 w-4" />
-                </button>
+              <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                <div>
+                  <h3 className="font-display text-lg font-bold text-[#F7F6F1] sm:text-xl">
+                    {GALLERY_ITEMS[lightboxIdx].title}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-[#A7AEA5]">
+                    {GALLERY_ITEMS[lightboxIdx].credit}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightboxIdx(
+                        (lightboxIdx - 1 + GALLERY_ITEMS.length) %
+                          GALLERY_ITEMS.length
+                      )
+                    }
+                    className="inline-flex items-center gap-1 rounded-full border border-white/15 px-3.5 py-2 text-xs font-medium text-[#F7F6F1] hover:border-[#A3E635]"
+                  >
+                    <ChevronLeft className="h-4 w-4" /> Prev
+                  </button>
+                  <span className="text-xs text-[#A7AEA5] tabular-nums">
+                    {String(lightboxIdx + 1).padStart(2, "0")} /{" "}
+                    {String(GALLERY_ITEMS.length).padStart(2, "0")}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightboxIdx((lightboxIdx + 1) % GALLERY_ITEMS.length)
+                    }
+                    className="inline-flex items-center gap-1 rounded-full border border-white/15 px-3.5 py-2 text-xs font-medium text-[#F7F6F1] hover:border-[#A3E635]"
+                  >
+                    Next <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
             </div>
           </motion.div>

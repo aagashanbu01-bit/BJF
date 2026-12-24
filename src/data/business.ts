@@ -2,8 +2,10 @@ import type { OpeningHour, ReviewSnippet } from "@/types/brand";
 
 /**
  * Verified business details for Bangalore Juicy & Foods (BJF), Salem.
- * Source: Official Instagram (@juicy_salem) + Google Maps Listing.
- * Do NOT fabricate missing fields — keep unconfirmed items clearly marked.
+ * Sources:
+ *  - Exact Google Maps short link: https://maps.app.goo.gl/7GewFGPw1HpY1CPNA?g_st=aw
+ *  - Official Instagram: @juicy_salem
+ *  - Linked Zomato Salem listing (from Google Maps "Order online")
  */
 export const BUSINESS = {
   brandShort: "JUICY SALEM",
@@ -12,7 +14,7 @@ export const BUSINESS = {
   instagramHandle: "@juicy_salem",
   instagramUrl: "https://www.instagram.com/juicy_salem/",
   tagline: "Taste the freshness in every sip and bite!",
-  categoryLabel: "Juice Shop · Shakes · Desserts · Quick Bites",
+  categoryLabel: "Juice Shop · Shakes · Rolls · Desserts · Fast Food",
   addressLine1: "No. 247/2-A1, Meyyanur Main Rd",
   addressLine2: "State Bank Colony, Alagapuram Periyaputhur",
   cityRegion: "Salem, Tamil Nadu 636004",
@@ -23,17 +25,32 @@ export const BUSINESS = {
     lat: 11.6730756,
     lng: 78.1279981,
   },
+  googleMapsShortUrl: "https://maps.app.goo.gl/7GewFGPw1HpY1CPNA?g_st=aw",
   googleMapsPlaceUrl:
     "https://www.google.com/maps/place/Bangalore+Juicy+%26+Foods+(BJF)/@11.6730756,78.1279981,17z/data=!3m1!4b1!4m6!3m5!1s0x3babf1058b702787:0x73849be17ac0dbbd!8m2!3d11.6730756!4d78.1279981!16s%2Fg%2F11lym7yhx4?entry=ttu",
   googleMapsDirectionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=11.6730756,78.1279981",
   googleMapsEmbedUrl:
     "https://maps.google.com/maps?q=11.6730756,78.1279981&z=16&output=embed",
+  zomatoOrderUrl:
+    "https://www.zomato.com/salem/bangalore-juicy-foods-2-suramangalam/order",
+  zomatoMenuUrl:
+    "https://www.zomato.com/salem/bangalore-juicy-foods-2-suramangalam/menu",
+  zomatoRating: 4.3,
+  zomatoReviewCount: 498,
+  averageCost: "₹300 for two (approx.)",
+  fssai: "12424018001493",
+  facilities: [
+    "Indoor Seating",
+    "Takeaway",
+    "Home Delivery",
+    "Digital Payments",
+    "Lunch & Dinner",
+  ],
   phoneDisplay: "+91 96777 86874",
   phoneHref: "tel:+919677786874",
   whatsappHref:
     "https://wa.me/919677786874?text=Hi%20Bangalore%20Juicy%20%26%20Foods%20Salem!",
-  secondaryFlyerPhone: "9003910312",
   rating: 4.6,
   reviewCount: 1502,
   ratingBreakdown: [
@@ -43,11 +60,11 @@ export const BUSINESS = {
     { stars: 2, count: 18 },
     { stars: 1, count: 44 },
   ],
-  deliveryPartnerNote: "Listed on Zomato (delivery fee ₹40–₹60 · 30–40 min)",
+  deliveryPartnerNote: "Zomato Delivery (₹40–₹60 fee · 30–40 min)",
   totalMapsMediaCount: 584,
   agencyCredit: {
     name: "EPINO SOLUTIONS",
-    enabled: true, // Pending final client approval
+    enabled: true,
   },
 } as const;
 
@@ -58,8 +75,8 @@ export const OPENING_HOURS: OpeningHour[] = [
   { day: "Thursday", hours: "10:30 AM – 11:30 PM" },
   {
     day: "Friday",
-    hours: "2:30 PM – 11:30 PM*",
-    note: "Confirm regular Friday hours (holiday notice observed on Google)",
+    hours: "10:45 AM – 12:15 PM, 2:30 – 11:30 PM",
+    note: "Regular Friday schedule via Zomato (holiday hours may differ)",
   },
   { day: "Saturday", hours: "10:30 AM – 11:30 PM" },
   { day: "Sunday", hours: "10:30 AM – 11:30 PM" },

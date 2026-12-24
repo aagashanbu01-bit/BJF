@@ -119,9 +119,9 @@ export function Slide03Signatures() {
                 <div className="mt-7 flex flex-wrap items-center gap-5 border-t border-white/10 pt-6">
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.2em] text-[#A7AEA5]">
-                      Price
+                      Zomato Price
                     </p>
-                    <p className="mt-0.5 font-display text-lg font-semibold text-[#F7F6F1] tabular-nums">
+                    <p className="mt-0.5 font-display text-xl font-bold text-[#F7F6F1] tabular-nums">
                       {formatPrice(active.priceInr)}
                     </p>
                   </div>
@@ -129,7 +129,7 @@ export function Slide03Signatures() {
                     href="#menu"
                     className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F7F6F1] transition hover:border-[#A3E635] hover:text-[#A3E635]"
                   >
-                    View Full Menu
+                    View Full 91-Item Menu
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>

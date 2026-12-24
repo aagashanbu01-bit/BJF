@@ -1,6 +1,14 @@
 "use client";
 
-import { MapPin, Phone, Clock, Navigation, MessageCircle } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  Clock,
+  Navigation,
+  MessageCircle,
+  ExternalLink,
+  CheckCircle2,
+} from "lucide-react";
 import { BUSINESS, OPENING_HOURS } from "@/data/business";
 import { TextReveal } from "@/components/motion/TextReveal";
 
@@ -29,7 +37,7 @@ export function Slide08Location() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Interactive Embedded Google Map */}
           <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#121612] lg:col-span-7">
-            <div className="aspect-[4/3] w-full lg:aspect-auto lg:h-full lg:min-h-[500px]">
+            <div className="aspect-[4/3] w-full lg:aspect-auto lg:h-full lg:min-h-[540px]">
               <iframe
                 title="Bangalore Juicy & Foods (BJF) Salem Google Map"
                 src={BUSINESS.googleMapsEmbedUrl}
@@ -40,7 +48,7 @@ export function Slide08Location() {
               />
             </div>
 
-            <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#0B0D0B]/88 p-3.5 backdrop-blur-xl">
+            <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#0B0D0B]/90 p-3.5 backdrop-blur-xl">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A3E635]">
                   Plus Code · {BUSINESS.plusCode}
@@ -63,7 +71,7 @@ export function Slide08Location() {
 
           {/* Visit Card */}
           <div className="glass-panel flex flex-col justify-between rounded-3xl p-6 sm:p-8 lg:col-span-5">
-            <div className="space-y-6">
+            <div className="space-y-5">
               <div>
                 <h3 className="font-display text-2xl font-bold text-[#F7F6F1]">
                   {BUSINESS.legalName}
@@ -80,15 +88,28 @@ export function Slide08Location() {
                 </div>
               </div>
 
+              {/* Facilities Chips */}
+              <div className="flex flex-wrap gap-2">
+                {BUSINESS.facilities.map((fac) => (
+                  <span
+                    key={fac}
+                    className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] font-medium text-[#F7F6F1]/85"
+                  >
+                    <CheckCircle2 className="h-3 w-3 text-[#A3E635]" />
+                    {fac}
+                  </span>
+                ))}
+              </div>
+
               {/* Contact */}
-              <div className="border-t border-white/10 pt-5">
+              <div className="border-t border-white/10 pt-4">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A7AEA5]">
-                  Direct Contact
+                  Direct Contact &amp; Online Ordering
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2.5">
                   <a
                     href={BUSINESS.phoneHref}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-xs font-semibold text-[#F7F6F1] transition hover:border-[#A3E635] hover:text-[#A3E635] tabular-nums"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-[#F7F6F1] transition hover:border-[#A3E635] hover:text-[#A3E635] tabular-nums"
                   >
                     <Phone className="h-3.5 w-3.5 text-[#A3E635]" />
                     {BUSINESS.phoneDisplay}
@@ -97,16 +118,25 @@ export function Slide08Location() {
                     href={BUSINESS.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-xs font-semibold text-[#F7F6F1] transition hover:border-[#6EE7B7] hover:text-[#6EE7B7]"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-[#F7F6F1] transition hover:border-[#6EE7B7] hover:text-[#6EE7B7]"
                   >
                     <MessageCircle className="h-3.5 w-3.5 text-[#6EE7B7]" />
                     WhatsApp
+                  </a>
+                  <a
+                    href={BUSINESS.zomatoOrderUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#DC2626] px-4 py-2 text-xs font-bold text-[#F7F6F1] transition hover:bg-[#EF4444]"
+                  >
+                    Order on Zomato ({BUSINESS.zomatoRating}★)
+                    <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
               </div>
 
               {/* Opening Hours */}
-              <div className="border-t border-white/10 pt-5">
+              <div className="border-t border-white/10 pt-4">
                 <div className="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A7AEA5]">
                   <Clock className="h-3.5 w-3.5 text-[#F59E0B]" />
                   Opening Hours
@@ -115,7 +145,7 @@ export function Slide08Location() {
                   {OPENING_HOURS.map((row) => (
                     <div
                       key={row.day}
-                      className="flex items-center justify-between gap-2 border-b border-white/[0.05] pb-1.5"
+                      className="flex items-start justify-between gap-2 border-b border-white/[0.05] pb-1.5"
                     >
                       <dt className="font-medium text-[#F7F6F1]/85">{row.day}</dt>
                       <dd className="text-right text-[#A7AEA5] tabular-nums">
@@ -124,20 +154,19 @@ export function Slide08Location() {
                     </div>
                   ))}
                 </dl>
-                <p className="mt-2.5 text-[10px] leading-relaxed text-[#F59E0B]/85">
-                  *Regular Friday hours pending confirmation (holiday notice was
-                  displayed on Google Maps).
+                <p className="mt-2.5 text-[10px] text-[#A7AEA5]/80 tabular-nums">
+                  Avg cost: {BUSINESS.averageCost} · FSSAI Lic. {BUSINESS.fssai}
                 </p>
               </div>
             </div>
 
             <a
-              href={BUSINESS.googleMapsPlaceUrl}
+              href={BUSINESS.googleMapsShortUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F7F6F1] px-5 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#0B0D0B] transition hover:bg-[#A3E635]"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F7F6F1] px-5 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#0B0D0B] transition hover:bg-[#A3E635]"
             >
-              Open Full Google Maps Listing
+              Open Google Maps Listing
               <Navigation className="h-4 w-4" />
             </a>
           </div>

@@ -130,7 +130,18 @@ export function Slide09Closing() {
                   {BUSINESS.phoneDisplay}
                 </a>
               </li>
-              <li>Daily: 10:30 AM – 11:30 PM (Fri confirm)</li>
+              <li>Mon–Thu, Sat–Sun: 10:30 AM – 11:30 PM</li>
+              <li>Fri: 10:45 AM – 12:15 PM, 2:30 – 11:30 PM</li>
+              <li>
+                <a
+                  href={BUSINESS.zomatoOrderUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#F7F6F1]"
+                >
+                  Order Online · Zomato ({BUSINESS.zomatoRating}★)
+                </a>
+              </li>
               <li>
                 <a
                   href={BUSINESS.instagramUrl}

@@ -1,11 +1,17 @@
 export type MenuCategoryId =
   | "all"
-  | "coolers"
-  | "shakes"
+  | "drinks"
   | "desserts"
-  | "bites";
+  | "rolls"
+  | "sandwiches"
+  | "snacks"
+  | "waffles"
+  | "pancakes"
+  | "crepes";
 
-export type AssetSource = "client-verified" | "concept-render" | "pending-client";
+export type DietaryType = "veg" | "egg" | "non-veg";
+
+export type AssetSource = "client-verified" | "owner-google" | "partner-official" | "customer-maps" | "concept-render";
 
 export interface SignatureProduct {
   id: string;
@@ -21,29 +27,33 @@ export interface SignatureProduct {
   badge?: string;
   reviewMentions?: number;
   priceInr: number | null;
+  dietary?: DietaryType;
 }
 
 export interface MenuItem {
   id: string;
   name: string;
   category: Exclude<MenuCategoryId, "all">;
+  subCategory?: string;
   description: string;
   image: string | null;
   assetSource: AssetSource;
   tag?: string;
+  dietary: DietaryType;
+  isSpicy?: boolean;
   reviewMentions?: number;
-  priceInr: number | null;
-  sourceNote: string;
+  priceInr: number;
+  featured?: boolean;
 }
 
-export interface GallerySlot {
+export interface GalleryItem {
   id: string;
   title: string;
   subtitle: string;
+  image: string;
+  credit: string;
+  status: "owner" | "partner" | "customer";
   aspect: "wide" | "tall" | "square";
-  status: "placeholder" | "verified";
-  assetNote: string;
-  image?: string;
 }
 
 export interface OpeningHour {
