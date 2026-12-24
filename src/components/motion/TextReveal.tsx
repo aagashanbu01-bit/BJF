@@ -11,6 +11,10 @@ interface TextRevealProps {
   as?: "div" | "h1" | "h2" | "h3" | "p";
 }
 
+/**
+ * Reliable entrance reveal that never traps headings offscreen inside
+ * overflow-hidden wrappers across fast scroll jumps or tall sections.
+ */
 export function TextReveal({
   children,
   delay = 0,
@@ -20,20 +24,18 @@ export function TextReveal({
   const Component = motion[as];
 
   return (
-    <div className="overflow-hidden">
-      <Component
-        initial={{ y: "105%", opacity: 0 }}
-        whileInView={{ y: "0%", opacity: 1 }}
-        viewport={{ once: true, amount: "some" }}
-        transition={{
-          duration: 0.85,
-          delay,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-        className={cn(className)}
-      >
-        {children}
-      </Component>
-    </div>
+    <Component
+      initial={{ y: 22, opacity: 0.01 }}
+      whileInView={{ y: 0, opacity: 1 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{
+        duration: 0.72,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className={cn(className)}
+    >
+      {children}
+    </Component>
   );
 }

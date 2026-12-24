@@ -55,10 +55,10 @@ export function SlideProgressRail() {
         />
       </div>
 
-      {/* Desktop Right Slide Rail */}
+      {/* Desktop Right Slide Rail (non-blocking compact dots; labels on hover or 2xl+) */}
       <aside
         aria-label="Slide navigation"
-        className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-2.5 xl:flex"
+        className="pointer-events-none fixed right-3 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-2.5 lg:flex"
       >
         {NAV_SECTIONS.map((section) => {
           const isActive = activeId === section.id;
@@ -66,14 +66,14 @@ export function SlideProgressRail() {
             <a
               key={section.id}
               href={`#${section.id}`}
-              className="group flex items-center gap-2.5 py-0.5 focus:outline-none"
+              className="pointer-events-auto group flex items-center gap-2 py-0.5 pr-0.5 focus:outline-none"
               aria-label={`Jump to slide ${section.num}: ${section.label}`}
             >
               <span
                 className={cn(
-                  "text-[10px] font-medium uppercase tracking-[0.18em] transition-all duration-300",
+                  "pointer-events-none rounded-full bg-[#0B0D0B]/85 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] backdrop-blur-md transition-all duration-250",
                   isActive
-                    ? "translate-x-0 text-[#A3E635] opacity-100"
+                    ? "translate-x-2 text-[#A3E635] opacity-0 group-hover:translate-x-0 group-hover:opacity-100 2xl:translate-x-0 2xl:opacity-100"
                     : "translate-x-2 text-[#A7AEA5] opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
                 )}
               >
@@ -83,8 +83,8 @@ export function SlideProgressRail() {
                 className={cn(
                   "block rounded-full transition-all duration-300",
                   isActive
-                    ? "h-2 w-6 bg-[#A3E635] shadow-[0_0_12px_rgba(163,230,53,0.65)]"
-                    : "h-1.5 w-1.5 bg-white/30 group-hover:bg-[#F7F6F1]"
+                    ? "h-2 w-5 bg-[#A3E635] shadow-[0_0_12px_rgba(163,230,53,0.65)]"
+                    : "h-1.5 w-1.5 bg-white/35 group-hover:bg-[#F7F6F1]"
                 )}
               />
             </a>

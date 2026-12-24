@@ -49,6 +49,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+section[id],
+footer[id] {
+  scroll-margin-top: 76px;
+}
+
 /* Subtle studio film grain overlay (non-blocking) */
 .grain-overlay {
   position: fixed;

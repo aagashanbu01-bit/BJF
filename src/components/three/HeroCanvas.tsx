@@ -30,7 +30,7 @@ export default function HeroCanvas({
       <div className={className ?? "h-full w-full"}>
         <Canvas
           dpr={[1, 1.75]}
-          camera={{ position: [0, 0.15, 5.4], fov: 38 }}
+          camera={{ position: [0, 0.08, 6.7], fov: 37 }}
           gl={{
             antialias: true,
             alpha: true,
@@ -76,7 +76,7 @@ export default function HeroCanvas({
               flavor={flavor}
               scrollProgressRef={scrollProgressRef}
               mouseTilt
-              scale={1.06}
+              scale={0.86}
             />
             <ContactShadows
               position={[0, -1.78, 0]}

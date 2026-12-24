@@ -202,7 +202,7 @@ export function BeverageGlassModel({
       curvePts.push(new THREE.Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius));
     }
     const curve = new THREE.CatmullRomCurve3(curvePts);
-    const splashGeo = new THREE.TubeGeometry(curve, 72, 0.055, 16, false);
+    const splashGeo = new THREE.TubeGeometry(curve, 72, 0.036, 16, false);
 
     return { outerGlassGeo, liquidGeo, foamGeo, splashGeo };
   }, []);
@@ -241,8 +241,8 @@ export function BeverageGlassModel({
       const t = (y + 1.42) / 2.8;
       const r = 0.85 + t * 0.245;
       dummy.position.set(Math.cos(theta) * r, y, Math.sin(theta) * r);
-      const s = 0.014 + seededRand(i * 11.3) * 0.024;
-      dummy.scale.set(s, s * 1.25, s);
+      const s = 0.008 + seededRand(i * 11.3) * 0.014;
+      dummy.scale.set(s, s * 1.35, s * 0.55);
       dummy.lookAt(0, y, 0);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
@@ -331,6 +331,7 @@ export function BeverageGlassModel({
         splashStrength,
         dt * 3
       );
+      splashMatRef.current.emissive.lerp(targetPalette.splash, dt * 3.5);
     }
 
     if (crownRef.current) {
@@ -449,12 +450,14 @@ export function BeverageGlassModel({
       <instancedMesh ref={dropletsRef} args={[undefined, undefined, dropletCount]}>
         <sphereGeometry args={[1, 8, 8]} />
         <meshPhysicalMaterial
-          color="#ffffff"
-          roughness={0.04}
-          metalness={0.1}
+          color="#f4fff9"
+          roughness={0.02}
+          metalness={0.0}
           transparent
-          opacity={0.62}
+          opacity={0.34}
           clearcoat={1}
+          clearcoatRoughness={0.02}
+          depthWrite={false}
         />
       </instancedMesh>
 
@@ -474,13 +477,16 @@ export function BeverageGlassModel({
       <mesh ref={splashRef} geometry={splashGeo}>
         <meshPhysicalMaterial
           ref={splashMatRef}
-          color="#D9F99D"
+          color="#FEF08A"
+          emissive="#A3E635"
+          emissiveIntensity={0.28}
           transparent
-          opacity={0.38}
-          roughness={0.08}
-          metalness={0.05}
+          opacity={0.55}
+          roughness={0.04}
+          metalness={0.0}
           clearcoat={1}
-          clearcoatRoughness={0.04}
+          clearcoatRoughness={0.02}
+          depthWrite={false}
         />
       </mesh>
 
@@ -500,27 +506,33 @@ export function BeverageGlassModel({
 
         {/* Floating Ice Cube 1 */}
         <mesh position={[1.38, 1.08, 0.55]} rotation={[0.5, 0.8, 0.3]}>
-          <boxGeometry args={[0.34, 0.34, 0.34]} />
+          <boxGeometry args={[0.3, 0.3, 0.3]} />
           <meshPhysicalMaterial
-            color="#e2f8ff"
+            color="#e0f7ff"
+            emissive="#7dd3fc"
+            emissiveIntensity={0.18}
             transparent
-            opacity={0.68}
-            roughness={0.08}
+            opacity={0.38}
+            roughness={0.04}
             metalness={0.05}
             clearcoat={1}
+            depthWrite={false}
           />
         </mesh>
 
         {/* Floating Ice Cube 2 */}
         <mesh position={[-1.35, -0.78, 0.58]} rotation={[0.9, 0.2, 0.7]}>
-          <boxGeometry args={[0.28, 0.28, 0.28]} />
+          <boxGeometry args={[0.25, 0.25, 0.25]} />
           <meshPhysicalMaterial
-            color="#e2f8ff"
+            color="#e0f7ff"
+            emissive="#7dd3fc"
+            emissiveIntensity={0.16}
             transparent
-            opacity={0.64}
-            roughness={0.08}
+            opacity={0.34}
+            roughness={0.04}
             metalness={0.05}
             clearcoat={1}
+            depthWrite={false}
           />
         </mesh>
 

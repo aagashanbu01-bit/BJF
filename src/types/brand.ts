@@ -14,7 +14,7 @@ export interface SignatureProduct {
   watermark: string;
   category: Exclude<MenuCategoryId, "all">;
   description: string;
-  image: string;
+  image: string | null;
   assetSource: AssetSource;
   accentHex: string;
   glowHex: string;

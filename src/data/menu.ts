@@ -28,7 +28,7 @@ export const SIGNATURE_PRODUCTS: SignatureProduct[] = [
     category: "shakes",
     description:
       "Featured Nov 2026 new arrival — crafted for pistachio lovers with rich emerald cream and golden kataifi crunch.",
-    image: "/images/pistachio-kunafa.png",
+    image: null, // Drop-in: "/images/pistachio-kunafa.png"
     assetSource: "concept-render",
     accentHex: "#6EE7B7",
     glowHex: "rgba(110, 231, 183, 0.28)",
@@ -43,7 +43,7 @@ export const SIGNATURE_PRODUCTS: SignatureProduct[] = [
     category: "coolers",
     description:
       "Signature spiced pineapple cooler chilled with ice, sabja seeds, and a bright citrus-green kick.",
-    image: "/images/pineapple-kulukky.png",
+    image: null, // Drop-in: "/images/pineapple-kulukky.png"
     assetSource: "concept-render",
     accentHex: "#A3E635",
     glowHex: "rgba(163, 230, 53, 0.26)",
@@ -58,7 +58,7 @@ export const SIGNATURE_PRODUCTS: SignatureProduct[] = [
     category: "shakes",
     description:
       "Layered mango milkshake and dessert classic — one of the most talked-about picks on Google Maps.",
-    image: "/images/mango-malba.png",
+    image: null, // Drop-in: "/images/mango-malba.png"
     assetSource: "concept-render",
     accentHex: "#F59E0B",
     glowHex: "rgba(245, 158, 11, 0.26)",
@@ -74,7 +74,7 @@ export const SIGNATURE_PRODUCTS: SignatureProduct[] = [
     category: "desserts",
     description:
       "Layered rose-tinted falooda with silky vermicelli, chopped fruit, sabja pearls, and chilled ice cream.",
-    image: "/images/fruit-falooda.png",
+    image: null, // Drop-in: "/images/fruit-falooda.png"
     assetSource: "concept-render",
     accentHex: "#F43F5E",
     glowHex: "rgba(244, 63, 94, 0.24)",
@@ -90,7 +90,7 @@ export const SIGNATURE_PRODUCTS: SignatureProduct[] = [
     category: "desserts",
     description:
       "Warm cast-iron skillet brownie topped with vanilla ice cream, almonds, and tableside hot chocolate pour.",
-    image: "/images/sizzling-brownie.png",
+    image: null, // Drop-in: "/images/sizzling-brownie.png"
     assetSource: "concept-render",
     accentHex: "#D97706",
     glowHex: "rgba(217, 119, 6, 0.28)",
@@ -105,7 +105,7 @@ export const SIGNATURE_PRODUCTS: SignatureProduct[] = [
     category: "bites",
     description:
       "Flaky wrap stacked with savory spiced filling, crisp onions, and zesty sauces — praised by Salem regulars.",
-    image: "/images/kathi-roll.png",
+    image: null, // Drop-in: "/images/kathi-roll.png"
     assetSource: "concept-render",
     accentHex: "#EF4444",
     glowHex: "rgba(239, 68, 68, 0.22)",
@@ -121,7 +121,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Pineapple Kulukky",
     category: "coolers",
     description: "Chilled spiced pineapple cooler with ice and sabja seeds.",
-    image: "/images/pineapple-kulukky.png",
+    image: null, // Drop-in: "/images/pineapple-kulukky.png"
     assetSource: "concept-render",
     tag: "Signature",
     priceInr: null,
@@ -163,7 +163,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Pistachio Kunafa Shake",
     category: "shakes",
     description: "Latest new arrival blending rich pistachio cream & kunafa notes.",
-    image: "/images/pistachio-kunafa.png",
+    image: null, // Drop-in: "/images/pistachio-kunafa.png"
     assetSource: "concept-render",
     tag: "New Arrival",
     priceInr: null,
@@ -174,7 +174,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Mango Malba",
     category: "shakes",
     description: "Layered mango shake & dessert favourite among Salem guests.",
-    image: "/images/mango-malba.png",
+    image: null, // Drop-in: "/images/mango-malba.png"
     assetSource: "concept-render",
     tag: "Bestseller",
     reviewMentions: 40,
@@ -229,7 +229,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Fruit Falooda",
     category: "desserts",
     description: "Layered pink rose falooda with fruits, vermicelli, and cherry.",
-    image: "/images/fruit-falooda.png",
+    image: null, // Drop-in: "/images/fruit-falooda.png"
     assetSource: "concept-render",
     tag: "Most Mentioned",
     reviewMentions: 63,
@@ -252,7 +252,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Sizzling Brownie with Ice Cream",
     category: "desserts",
     description: "Hot skillet brownie finished with vanilla ice cream & chocolate pour.",
-    image: "/images/sizzling-brownie.png",
+    image: null, // Drop-in: "/images/sizzling-brownie.png"
     assetSource: "concept-render",
     tag: "Dine-in Pick",
     priceInr: null,
@@ -274,7 +274,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Kolkata Chicken Kathi Roll",
     category: "bites",
     description: "Flaky wrapped roll filled with spiced chicken and signature sauces.",
-    image: "/images/kathi-roll.png",
+    image: null, // Drop-in: "/images/kathi-roll.png"
     assetSource: "concept-render",
     tag: "Bestseller",
     reviewMentions: 19,

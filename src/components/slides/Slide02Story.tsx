@@ -16,7 +16,7 @@ const PILLARS = [
     desc: "From Pineapple Kulukky and Raw Mango Sarbath to Pineapple Chilli Soda and crisp Mint Lemon.",
     previewId: "pineapple-kulukky",
     previewName: "Pineapple Kulukky",
-    previewImage: "/images/pineapple-kulukky.png",
+    previewImage: null,
   },
   {
     id: "desserts",
@@ -25,7 +25,7 @@ const PILLARS = [
     desc: "Layered Mango & Strawberry Malbas, Fruit & Dry Fruit Faloodas, Pistachio Kunafa Shake, and skillet Sizzling Brownies.",
     previewId: "pistachio-kunafa",
     previewName: "Pistachio Kunafa Shake",
-    previewImage: "/images/pistachio-kunafa.png",
+    previewImage: null,
   },
   {
     id: "bites",
@@ -34,7 +34,7 @@ const PILLARS = [
     desc: "Kolkata-style Kathi Rolls, grilled sandwiches, Mexican fries, cheesy chilli fries, and burgers.",
     previewId: "kathi-roll",
     previewName: "Kolkata Kathi Roll",
-    previewImage: "/images/kathi-roll.png",
+    previewImage: null,
   },
 ];
 

@@ -18,7 +18,7 @@ export function Slide01Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#0B0D0B] pt-24 pb-8 sm:pt-28"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#0B0D0B] pt-24 pb-24 sm:pt-28 lg:pb-8"
     >
       {/* Layered studio atmospheric gradients */}
       <div
@@ -46,13 +46,15 @@ export function Slide01Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-6 inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 backdrop-blur-md"
+            className="mb-6 flex max-w-full flex-col items-start gap-1.5 rounded-2xl border border-white/15 bg-white/[0.04] px-3.5 py-2 backdrop-blur-md sm:inline-flex sm:flex-row sm:items-center sm:gap-2.5 sm:rounded-full sm:py-1.5"
           >
-            <span className="h-2 w-2 rounded-full bg-[#DC2626] shadow-[0_0_10px_rgba(220,38,38,0.85)]" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F7F6F1]/90">
-              {BUSINESS.legalName}
-            </span>
-            <span className="text-white/20">•</span>
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#DC2626] shadow-[0_0_10px_rgba(220,38,38,0.85)]" />
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F7F6F1]/90">
+                {BUSINESS.legalName}
+              </span>
+            </div>
+            <span className="hidden text-white/20 sm:inline">•</span>
             <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#F59E0B] tabular-nums">
               <Star className="h-3 w-3 fill-[#F59E0B]" />
               {BUSINESS.rating} ({BUSINESS.reviewCount.toLocaleString("en-IN")})
@@ -153,7 +155,7 @@ export function Slide01Hero() {
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.05, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="relative order-1 mx-auto h-[380px] w-full max-w-[540px] sm:h-[480px] lg:order-2 lg:col-span-6 lg:h-[620px] lg:max-w-none"
+          className="relative order-1 mx-auto h-[320px] w-full max-w-[540px] sm:h-[460px] lg:order-2 lg:col-span-6 lg:h-[600px] lg:max-w-none"
         >
           {/* Ambient halo behind 3D vessel */}
           <div

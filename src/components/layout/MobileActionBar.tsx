@@ -5,7 +5,7 @@ import { BUSINESS } from "@/data/business";
 
 export function MobileActionBar() {
   return (
-    <div className="fixed bottom-4 left-4 right-4 z-40 flex items-center justify-between gap-2 rounded-full border border-white/15 bg-[#0B0D0B]/90 p-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.6)] backdrop-blur-xl lg:hidden">
+    <div className="fixed bottom-4 left-4 right-4 z-30 flex items-center justify-between gap-2 rounded-full border border-white/15 bg-[#0B0D0B]/92 p-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.6)] backdrop-blur-xl lg:hidden">
       <a
         href="#menu"
         className="flex flex-1 items-center justify-center gap-1.5 rounded-full py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F7F6F1]"

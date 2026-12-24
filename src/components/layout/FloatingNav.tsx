@@ -8,12 +8,12 @@ import { BUSINESS } from "@/data/business";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { href: "#story", label: "Story" },
-  { href: "#signatures", label: "Signatures" },
-  { href: "#experience", label: "3D Lab" },
-  { href: "#menu", label: "Menu" },
-  { href: "#atmosphere", label: "Atmosphere" },
-  { href: "#visit", label: "Visit" },
+  { href: "#story", label: "Story", num: "02" },
+  { href: "#signatures", label: "Signatures", num: "03" },
+  { href: "#experience", label: "3D Lab", num: "04" },
+  { href: "#menu", label: "Menu", num: "05" },
+  { href: "#atmosphere", label: "Atmosphere", num: "06" },
+  { href: "#visit", label: "Visit", num: "08" },
 ];
 
 export function FloatingNav() {
@@ -140,7 +140,7 @@ export function FloatingNav() {
                 >
                   <span>{link.label}</span>
                   <span className="text-xs font-medium tracking-[0.2em] text-[#A3E635]">
-                    0{i + 2}
+                    {link.num}
                   </span>
                 </motion.a>
               ))}
